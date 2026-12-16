@@ -338,8 +338,8 @@ if [ ! "$NO_TEST" = 'true' ]; then
     # srcds/garrysmod
     elif  [ "$APPID" = 4020 ]; then
         ( set -x; time docker run -t --rm "$GAME_IMAGE" "srcds_linux +version +exit" )
-    # srcds/tf
-    elif  [ "$APPID" = 232250 ]; then
+    # srcds/cstrike, srcds/dod, srcds/hl2mp, srcds/tf
+    elif [ "$APPID" = 232330 ] || [ "$APPID" = 232290 ] || [ "$APPID" = 232370 ] || [ "$APPID" = 232250 ]; then
         ( set -x; time docker run -t --rm "$GAME_IMAGE" "srcds_linux64 -game $GAME +version +exit" | tee "$TEST_DIR/test64" )
         ( set -x; time docker run -t --rm "$GAME_IMAGE" "srcds_linux -game $GAME +version +exit" | tee "$TEST_DIR/test32" )
     # hlds/svencoop

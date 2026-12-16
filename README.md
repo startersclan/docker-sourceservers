@@ -341,17 +341,19 @@ Newly launched games such as `Counter-Strike 2` include only the game binary for
 
 #### Source / Goldsource
 
-The official games from Valve include a binary and a wrapper script as part of the game files, both of which reside in the game's root directory.
+The official games from Valve include one or more binaries and wrapper scripts in the game's root directory.
 
 The game binary:
 
-* `srcds_linux` (Source)
-* `hlds_linux` (Goldsource)
+* `srcds_linux64` (Source 64-bit)
+* `srcds_linux` (Source 32-bit)
+* `hlds_linux` (Goldsource 32-bit)
 
 The wrapper script, commonly used in non-containerized setups:
 
-* `srcds_run` (Source)
-* `hlds_run` (Goldsource)
+* `srcds_run_64` (Source 64-bit)
+* `srcds_run` (Source 32-bit)
+* `hlds_run` (Goldsource 32-bit)
 
 Invoking the game binary directly is the recommended choice especially when hosting the game server within containers. Doing so ensures the *game process* is [run as `PID 1`](https://devops.stackexchange.com/questions/447/why-it-is-recommended-to-run-only-one-process-in-a-container) which in turn ensures the game process functions optimally within a container.
 
